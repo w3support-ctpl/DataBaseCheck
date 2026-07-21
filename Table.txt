@@ -38,24 +38,6 @@ CREATE TABLE `bk05_milkcollectionfarmer` (
   PRIMARY KEY (`Org_Id`,`FarmerCollection_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `bk_2026_f011_dealer_stock` (
-  `Org_Id` varchar(20) DEFAULT NULL,
-  `Dealer_Id` varchar(45) DEFAULT NULL,
-  `Material_Id` varchar(45) DEFAULT NULL,
-  `Opening_Quantity` int DEFAULT '0',
-  `Good_Credit` int DEFAULT '0',
-  `Broken_Credit` int DEFAULT '0',
-  `ThirdParty_Credit` int DEFAULT '0',
-  `Good_Debit` int DEFAULT '0',
-  `Broken_Debit` int DEFAULT '0',
-  `ThirdParty_Debit` int DEFAULT '0',
-  `Closing_Quantity` int DEFAULT '0',
-  `Date` date DEFAULT NULL,
-  KEY `Dealer_Id` (`Dealer_Id`),
-  KEY `Material_Id` (`Material_Id`),
-  KEY `idx_f011_stock_fast` (`Org_Id`,`Dealer_Id`,`Material_Id`,`Date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 CREATE TABLE `bk_f010_milkcollectionmcc_final` (
   `Org_Id` varchar(10) NOT NULL,
   `Entry_Id` varchar(20) NOT NULL,
@@ -296,6 +278,94 @@ CREATE TABLE `bk_t009_milkcollectiondairy_posting` (
   KEY `CollectionShift_Id` (`CollectionShift_Id`),
   KEY `Created_On` (`Created_On`),
   KEY `MilkCollectionPosting_Id` (`MilkCollectionPosting_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `book5` (
+  `Org_Id` text,
+  `Route_Id` text,
+  `SalesUser_Id` text,
+  `RouteDay_Id` text,
+  `Route_Name` text,
+  `Working_Status` text,
+  `Total_Retailers` text,
+  `Remarks` text,
+  `Is_Active` text,
+  `Is_Deleted` text,
+  `Created_On` text,
+  `CreatedBy_Id` text,
+  `CreatedBy_Name` text,
+  `LastEditedBy_Id` text,
+  `LastEditedBy_Name` text,
+  `LastEdited_On` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `book55` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `SalesUser_Id` text,
+  `Name` text,
+  `Week Day For Order` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `book_header` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `Retailer_Name` text,
+  `SalesArea_Id` text,
+  `SalesUser_Id` text,
+  `Dealer_Id` text,
+  `Mobile_No` text,
+  `Contact_Person` text,
+  `Is_MobileNo_Verified` text,
+  `Email_Id` text,
+  `Address_Line_1_Text` text,
+  `Address_Line_2_Text` text,
+  `Address_Line_3_Text` text,
+  `State_Id` text,
+  `District_Id` text,
+  `Taluka_Id` text,
+  `Village_Id` text,
+  `Pincode` text,
+  `Pan_No` text,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
+  `Shop_License_No` text,
+  `Pan_Card_Photo` text,
+  `Shop_License_Photo` text,
+  `Cheque_Leaf_Photo` text,
+  `Shop_Name_Photo` text,
+  `Bank_Id` text,
+  `Branch_Id` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text,
+  `FSSAI_License_No` text,
+  `FSSAI_LicenseValidity_On` text,
+  `UdyamAadhar_Card_Photo` text,
+  `FSSAI_License_Photo` text,
+  `GST_Certificate_Photo` text,
+  `Is_Agreement_Done` text,
+  `AgreementValidiy_StartDate` text,
+  `AgreementValidity_EndDate` text,
+  `SecurityDepositAmount` text,
+  `Is_Approved` text,
+  `Is_Active` text,
+  `Is_Deleted` text,
+  `Is_PasswordReset` text,
+  `Created_On` text,
+  `CreatedBy_Id` text,
+  `CreatedBy_Name` text,
+  `LastEdited_On` text,
+  `LastEditedBy_Id` text,
+  `LastEditedBy_Name` text,
+  `Approval_Remarks` text,
+  `Approved_On` text,
+  `Approved_Id` text,
+  `Approved_Name` text,
+  `MSME` text,
+  `Aadhar_No` text,
+  `ASME` text,
+  `GST_No` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `c001_organization` (
@@ -647,70 +717,27 @@ CREATE TABLE `c052_notificationpriority` (
   PRIMARY KEY (`Org_Id`,`NotificationPriority_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+CREATE TABLE `c053_application` (
+  `Application_Id` varchar(10) NOT NULL,
+  `Application_Name` varchar(45) DEFAULT NULL,
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  PRIMARY KEY (`Application_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `c054_sales_user_type` (
+  `SalesUserType_Id` varchar(20) NOT NULL,
+  `SalesUserType_Name` varchar(45) DEFAULT NULL,
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  PRIMARY KEY (`SalesUserType_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 CREATE TABLE `crate_dump` (
-  `ID` int NOT NULL AUTO_INCREMENT,
   `Dealer_Code` longtext,
   `Dispatch_Date` longtext,
   `Quantity` longtext,
-  `Material_Code` longtext,
-  `GoodsMovementType` longtext,
-  PRIMARY KEY (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=128462 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `crate_dump_1` (
-  `Dealer_Code` longtext,
-  `Dispatch_Date` date DEFAULT NULL,
-  `Quantity` longtext,
   `Material_Code` longtext
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `datadump` (
-  `Org_Id` text,
-  `Retailer_Id` text,
-  `Retailer_Name` text,
-  `SalesGroup_Name` text,
-  `SalesUser_Emp_Id` text,
-  `Dealer_BPCode` text,
-  `Mobile_No` text,
-  `Contact_Person` text,
-  `Email_Id` text,
-  `Address_Line_1_Text` text,
-  `Address_Line_2_Text` text,
-  `Address_Line_3_Text` text,
-  `State_Name` text,
-  `District_Name` text,
-  `Taluka_Name` text,
-  `Village_Name` text,
-  `Pincode` text,
-  `Pan_No` text,
-  `ShopLatitude` text,
-  `ShopLongitude` text,
-  `Shop_License_No` text,
-  `Bank_Name` text,
-  `Branch_Name` text,
-  `Account_No` text,
-  `IFSC_Code` text,
-  `Account_Name` text,
-  `FSSAI_License_No` text,
-  `FSSAI_LicenseValidity_On` text,
-  `GST_No` text,
-  `Is_Agreement_Done` text,
-  `AgreementValidiy_StartDate` text,
-  `AgreementValidity_EndDate` text,
-  `SecurityDepositAmount` text,
-  `RouteName` text,
-  `SalesArea_Id` text,
-  `SalesUser_Id` text,
-  `Dealer_Id` text,
-  `State_Id` text,
-  `District_Id` text,
-  `Taluka_Id` text,
-  `Village_Id` text,
-  `Bank_Id` text,
-  `Branch_Id` text,
-  `MSME` text,
-  `Aadhar_No` text,
-  `ASME` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `debitnoteentry` (
@@ -726,31 +753,15 @@ CREATE TABLE `debitnoteentry` (
   `Invoice_No` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `dispatchdump` (
-  `Material Number` text,
-  `Plant` int DEFAULT NULL,
-  `Posting Date in the Document` int DEFAULT NULL,
-  `Quantity` double DEFAULT NULL,
-  `Account Number of Customer` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 CREATE TABLE `exceldata` (
-  `Customer_Code` int DEFAULT NULL,
-  `Customer_Name` text,
-  `Material_Code` int DEFAULT NULL,
-  `Material_Description` text,
-  `Opening_Stock` int DEFAULT NULL,
+  `Customer Code` int DEFAULT NULL,
+  `Customer Name` text,
+  `Material Code` int DEFAULT NULL,
+  `Material Description` text,
+  `Opening Stock` int DEFAULT NULL,
   `Receipt` int DEFAULT NULL,
   `Dispatch` int DEFAULT NULL,
-  `Closing_Stock` int DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `exceltosave` (
-  `Material Number` text,
-  `Delivery` text,
-  `Quantity` text,
-  `Account Number of Customer` text,
-  `Posting Date in the Document` text
+  `Closing Stock` int DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `f001_milk_rate` (
@@ -784,8 +795,7 @@ CREATE TABLE `f002_milk_rate_current` (
   `Base_FAT` decimal(8,2) DEFAULT NULL,
   `Base_SNF` decimal(8,2) DEFAULT NULL,
   `Item_Applicable_Date` datetime DEFAULT NULL,
-  `Header_Applicable_Date` datetime DEFAULT NULL,
-  KEY `f002_milk_rate_current` (`MCC_Id`,`CollectionShift_Id`,`MilkType_Id`,`Header_Applicable_Date`,`Item_Applicable_Date`)
+  `Header_Applicable_Date` datetime DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `f003_farmerperformance` (
@@ -1055,27 +1065,7 @@ CREATE TABLE `f011_dealer_stock` (
   `Broken_Debit` int DEFAULT '0',
   `ThirdParty_Debit` int DEFAULT '0',
   `Closing_Quantity` int DEFAULT '0',
-  `Date` date DEFAULT NULL,
-  KEY `Dealer_Id` (`Dealer_Id`),
-  KEY `Material_Id` (`Material_Id`),
-  KEY `idx_f011_stock_fast` (`Org_Id`,`Dealer_Id`,`Material_Id`,`Date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `f011_dealer_stock_data` (
-  `Org_Id` varchar(20) DEFAULT NULL,
-  `Dealer_Id` varchar(45) DEFAULT NULL,
-  `Material_Id` varchar(45) DEFAULT NULL,
-  `Opening_Quantity` int DEFAULT '0',
-  `Good_Credit` int DEFAULT '0',
-  `Broken_Credit` int DEFAULT '0',
-  `ThirdParty_Credit` int DEFAULT '0',
-  `Good_Debit` int DEFAULT '0',
-  `Broken_Debit` int DEFAULT '0',
-  `ThirdParty_Debit` int DEFAULT '0',
-  `Closing_Quantity` int DEFAULT '0',
-  `Date` date DEFAULT NULL,
-  KEY `Dealer_Id` (`Dealer_Id`),
-  KEY `Material_Id` (`Material_Id`)
+  `Date` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `f012_farmer_invoice` (
@@ -1152,8 +1142,8 @@ CREATE TABLE `f014_farmer_anamat` (
   `Entry_Id` varchar(20) NOT NULL,
   `Farmer_Id` varchar(45) DEFAULT NULL,
   `Type` varchar(45) DEFAULT NULL,
-  `Amount` longtext,
-  `Balance` longtext,
+  `Amount` decimal(8,2) DEFAULT NULL,
+  `Balance` decimal(8,2) DEFAULT NULL,
   `Date` datetime DEFAULT NULL,
   PRIMARY KEY (`Entry_Id`,`Org_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -1452,48 +1442,109 @@ CREATE TABLE `f515_salesdata_dealer_productgroup_month` (
   `BaseUnit` longtext
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `farmer_inactive` (
-  `code` varchar(255) NOT NULL,
-  PRIMARY KEY (`code`)
+CREATE TABLE `header` (
+  `Org_Id` text,
+  `Route_Id` text,
+  `SalesUser_Id` text,
+  `RouteDay_Id` text,
+  `Route_Name` text,
+  `Working_Status` int DEFAULT NULL,
+  `Total_Retailers` text,
+  `Remarks` text,
+  `Is_Active` int DEFAULT NULL,
+  `Is_Deleted` int DEFAULT NULL,
+  `Created_On` text,
+  `CreatedBy_Id` text,
+  `CreatedBy_Name` text,
+  `LastEditedBy_Id` text,
+  `LastEditedBy_Name` text,
+  `LastEdited_On` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `header_1` (
+  `Org_Id` text,
+  `Route_Id` text,
+  `SalesUser_Id` text,
+  `RouteDay_Id` text,
+  `Route_Name` text,
+  `Working_Status` int DEFAULT NULL,
+  `Total_Retailers` text,
+  `Remarks` text,
+  `Is_Active` int DEFAULT NULL,
+  `Is_Deleted` int DEFAULT NULL,
+  `Created_On` text,
+  `CreatedBy_Id` text,
+  `CreatedBy_Name` text,
+  `LastEditedBy_Id` text,
+  `LastEditedBy_Name` text,
+  `LastEdited_On` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `imran_shaikh_merge_file_sangamner` (
   `Org_Id` text,
   `Retailer_Id` text,
   `Retailer_Name` text,
-  `SalesGroup_Name` text,
-  `SalesUser_Emp_Id` text,
-  `Dealer_BPCode` int DEFAULT NULL,
-  `Mobile_No` bigint DEFAULT NULL,
+  `SalesArea_Id` text,
+  `SalesUser_Id` text,
+  `Dealer_Id` text,
+  `Mobile_No` text,
   `Contact_Person` text,
+  `Is_MobileNo_Verified` text,
   `Email_Id` text,
   `Address_Line_1_Text` text,
   `Address_Line_2_Text` text,
   `Address_Line_3_Text` text,
-  `State_Name` text,
-  `District_Name` text,
-  `Taluka_Name` text,
-  `Village_Name` text,
-  `Pincode` int DEFAULT NULL,
+  `State_Id` text,
+  `District_Id` text,
+  `Taluka_Id` text,
+  `Village_Id` text,
+  `Pincode` text,
   `Pan_No` text,
-  `ShopLatitude` double DEFAULT NULL,
-  `ShopLongitude` double DEFAULT NULL,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
   `Shop_License_No` text,
-  `Bank_Name` text,
-  `Branch_Name` text,
+  `Pan_Card_Photo` text,
+  `Shop_License_Photo` text,
+  `Cheque_Leaf_Photo` text,
+  `Shop_Name_Photo` text,
+  `Bank_Id` text,
+  `Branch_Id` text,
   `Account_No` text,
   `IFSC_Code` text,
   `Account_Name` text,
   `FSSAI_License_No` text,
   `FSSAI_LicenseValidity_On` text,
-  `GST_No` text,
+  `UdyamAadhar_Card_Photo` text,
+  `FSSAI_License_Photo` text,
+  `GST_Certificate_Photo` text,
   `Is_Agreement_Done` text,
   `AgreementValidiy_StartDate` text,
   `AgreementValidity_EndDate` text,
   `SecurityDepositAmount` text,
-  `RouteName` text,
-  `MyUnknownColumn` text,
-  `Salesman Name` text
+  `Is_Approved` text,
+  `Is_Active` text,
+  `Is_Deleted` text,
+  `Is_PasswordReset` text,
+  `Created_On` text,
+  `CreatedBy_Id` text,
+  `CreatedBy_Name` text,
+  `LastEdited_On` text,
+  `LastEditedBy_Id` text,
+  `LastEditedBy_Name` text,
+  `Approval_Remarks` text,
+  `Approved_On` text,
+  `Approved_Id` text,
+  `Approved_Name` text,
+  `MSME` text,
+  `Aadhar_No` text,
+  `ASME` text,
+  `GST_No` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `item` (
+  `Org_Id` text,
+  `Route_Id` text,
+  `Retailer_Id` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `l001_machinedata` (
@@ -1537,8 +1588,7 @@ CREATE TABLE `l002_sapapilog` (
   `Request_Body` longtext,
   `Response_Code` varchar(10) DEFAULT NULL,
   `Response_Body` longtext,
-  PRIMARY KEY (`Org_Id`,`Entry_Id`),
-  KEY `idx_entry_date` (`Entry_Date`)
+  PRIMARY KEY (`Org_Id`,`Entry_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `l003_reqbody_log` (
@@ -1921,14 +1971,7 @@ CREATE TABLE `m005_mcc` (
   `Freight_Applicable_To` varchar(45) DEFAULT NULL,
   `WithholdingTaxType_Id` varchar(45) DEFAULT NULL,
   `Blocked_On` datetime DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`MCC_Id`),
-  KEY `MCC_Id` (`MCC_Id`),
-  KEY `District_Id` (`District_Id`),
-  KEY `Taluka_Id` (`Taluka_Id`),
-  KEY `Village_Id` (`Village_Id`),
-  KEY `Bank_Id` (`Bank_Id`),
-  KEY `Branch_Id` (`Branch_Id`),
-  KEY `State_Id` (`State_Id`)
+  PRIMARY KEY (`Org_Id`,`MCC_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `m005_mcc_collectionshift` (
@@ -1936,8 +1979,7 @@ CREATE TABLE `m005_mcc_collectionshift` (
   `MCC_Id` varchar(20) NOT NULL,
   `CollectionShift_Id` varchar(20) NOT NULL,
   `Version_No` int NOT NULL,
-  PRIMARY KEY (`Org_Id`,`MCC_Id`,`CollectionShift_Id`,`Version_No`),
-  KEY `m005_mcc_collectionshift` (`Org_Id`,`MCC_Id`,`CollectionShift_Id`,`Version_No`)
+  PRIMARY KEY (`Org_Id`,`MCC_Id`,`CollectionShift_Id`,`Version_No`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `m005_mcc_milktype` (
@@ -2017,8 +2059,7 @@ CREATE TABLE `m005_mcc_version` (
   `Anamat_Applicable_To` varchar(45) DEFAULT NULL,
   `Freight_Applicable_To` varchar(45) DEFAULT NULL,
   `Rebate_PerLtr` decimal(8,2) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`MCC_Id`,`Version_No`),
-  KEY `m005_mcc_version` (`Org_Id`,`MCC_Id`,`Applicable_Date`,`Version_No`)
+  PRIMARY KEY (`Org_Id`,`MCC_Id`,`Version_No`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `m006_fleetx_route` (
@@ -2361,7 +2402,30 @@ CREATE TABLE `m019_salesuserroute_header` (
   `LastEditedBy_Id` varchar(45) DEFAULT NULL,
   `LastEditedBy_Name` varchar(45) DEFAULT NULL,
   `LastEdited_On` datetime DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`Route_Id`,`SalesUser_Id`,`RouteDay_Id`)
+  PRIMARY KEY (`Org_Id`,`Route_Id`,`RouteDay_Id`,`SalesUser_Id`),
+  KEY `idx_salesuser_route_day` (`Org_Id`,`SalesUser_Id`,`RouteDay_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m019_salesuserroute_header_bkup` (
+  `Org_Id` varchar(20) NOT NULL,
+  `Route_Id` varchar(20) NOT NULL,
+  `SalesUser_Id` varchar(45) NOT NULL,
+  `RouteDay_Id` varchar(45) NOT NULL,
+  `SalesArea_Id` varchar(45) DEFAULT NULL,
+  `Route_Name` varchar(100) DEFAULT NULL,
+  `Working_Status` int DEFAULT '1',
+  `Total_Retailers` varchar(45) DEFAULT NULL,
+  `Remarks` longtext,
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  `Created_On` datetime DEFAULT NULL,
+  `CreatedBy_Id` varchar(45) DEFAULT NULL,
+  `CreatedBy_Name` varchar(45) DEFAULT NULL,
+  `LastEditedBy_Id` varchar(45) DEFAULT NULL,
+  `LastEditedBy_Name` varchar(45) DEFAULT NULL,
+  `LastEdited_On` datetime DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`Route_Id`,`RouteDay_Id`,`SalesUser_Id`),
+  UNIQUE KEY `uk_route_day` (`Org_Id`,`Route_Id`,`RouteDay_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `m019_salesuserroute_item` (
@@ -2371,13 +2435,6 @@ CREATE TABLE `m019_salesuserroute_item` (
   `RouteDay_Id` varchar(45) NOT NULL,
   `SalesUser_Id` varchar(45) NOT NULL,
   PRIMARY KEY (`Org_Id`,`Route_Id`,`Retailer_Id`,`RouteDay_Id`,`SalesUser_Id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `m019_salesuserroute_item_dealer` (
-  `Org_Id` varchar(20) NOT NULL,
-  `SalesUser_Id` varchar(45) NOT NULL,
-  `Dealer_Id` varchar(20) NOT NULL,
-  PRIMARY KEY (`Org_Id`,`SalesUser_Id`,`Dealer_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `m020_deductions_head` (
@@ -2497,6 +2554,124 @@ CREATE TABLE `m029_payment_terms` (
   PRIMARY KEY (`Org_id`,`Payment_Term`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+CREATE TABLE `m030_outstanding_limit` (
+  `Org_Id` varchar(10) NOT NULL,
+  `CrateLimit_Id` varchar(20) NOT NULL,
+  `Dealer_Id` varchar(20) DEFAULT NULL,
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  `Created_On` datetime DEFAULT NULL,
+  `LastEdited_On` datetime DEFAULT NULL,
+  `CreatedBy_Id` varchar(20) DEFAULT NULL,
+  `CreatedBy_Name` varchar(45) DEFAULT NULL,
+  `LastEditedBy_Id` varchar(20) DEFAULT NULL,
+  `LastEditedBy_Name` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`CrateLimit_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m030_outstanding_limit_item` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Entry_Id` varchar(20) NOT NULL,
+  `CrateLimit_Id` varchar(20) DEFAULT NULL,
+  `Material_Id` varchar(20) DEFAULT NULL,
+  `Quantity` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`Entry_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m031_salesorder` (
+  `Org_Id` varchar(10) NOT NULL,
+  `SalesOrder_Id` varchar(20) NOT NULL,
+  `Dealer_Id` varchar(20) DEFAULT NULL,
+  `Date` date DEFAULT NULL,
+  `SalesArea_Id` varchar(45) DEFAULT NULL,
+  `SalesOrg_Code` varchar(45) DEFAULT NULL,
+  `DistChannel_Code` varchar(45) DEFAULT NULL,
+  `Division_Code` varchar(45) DEFAULT NULL,
+  `Sales_Note` varchar(45) DEFAULT NULL,
+  `Order_Number` varchar(45) DEFAULT NULL,
+  `Is_Posted` int DEFAULT '0',
+  `Is_Locked` int DEFAULT '0',
+  `Is_Confirm` int DEFAULT '0',
+  `Is_APP` int DEFAULT '0',
+  `Is_Approved` int DEFAULT '0',
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  `Created_On` datetime DEFAULT NULL,
+  `LastEdited_On` datetime DEFAULT NULL,
+  `CreatedBy_Id` varchar(20) DEFAULT NULL,
+  `CreatedBy_Name` varchar(45) DEFAULT NULL,
+  `LastEditedBy_Id` varchar(20) DEFAULT NULL,
+  `LastEditedBy_Name` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`SalesOrder_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m031_salesorder_item` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Entry_Id` varchar(45) NOT NULL,
+  `SalesOrder_Id` varchar(20) DEFAULT NULL,
+  `Product_Id` varchar(45) DEFAULT NULL,
+  `UOM` varchar(45) DEFAULT NULL,
+  `Quantity` varchar(45) DEFAULT NULL,
+  `SAP_Rate` varchar(45) DEFAULT NULL,
+  `SAP_UOM` varchar(45) DEFAULT NULL,
+  `Quantity_limit` varchar(45) DEFAULT NULL,
+  `Is_CrateLocked` int DEFAULT '0',
+  `Is_FreeSample` int DEFAULT '0',
+  `Is_ItemPosted` varchar(45) DEFAULT '0',
+  PRIMARY KEY (`Entry_Id`,`Org_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m032_notification` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Notification_Id` varchar(20) NOT NULL,
+  `Notification_Name` varchar(45) DEFAULT NULL,
+  `Application_Id` varchar(45) DEFAULT NULL,
+  `Notification_Description` text,
+  `From_Date` datetime DEFAULT NULL,
+  `To_Date` datetime DEFAULT NULL,
+  `MCCType_Id` varchar(45) DEFAULT NULL,
+  `MCCWorkType_Id` varchar(45) DEFAULT NULL,
+  `SalesUserType_Id` varchar(45) DEFAULT NULL,
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  `Created_On` datetime DEFAULT NULL,
+  `LastEdited_On` datetime DEFAULT NULL,
+  `CreatedBy_Id` varchar(20) DEFAULT NULL,
+  `CreatedBy_Name` varchar(45) DEFAULT NULL,
+  `LastEditedBy_Id` varchar(20) DEFAULT NULL,
+  `LastEditedBy_Name` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`Notification_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m032_notification_dealer` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Notification_Id` varchar(45) NOT NULL,
+  `Dealer_Id` varchar(45) NOT NULL,
+  PRIMARY KEY (`Org_Id`,`Notification_Id`,`Dealer_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m032_notification_item` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Entry_Id` varchar(20) NOT NULL,
+  `Notification_Id` varchar(20) DEFAULT NULL,
+  `User_Id` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`Entry_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m032_notification_mcc` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Notification_Id` varchar(45) NOT NULL,
+  `MCC_Id` varchar(45) NOT NULL,
+  PRIMARY KEY (`Org_Id`,`Notification_Id`,`MCC_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `m032_notification_sales_user` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Notification_Id` varchar(45) NOT NULL,
+  `SalesUser_Id` varchar(45) NOT NULL,
+  PRIMARY KEY (`Org_Id`,`Notification_Id`,`SalesUser_Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 CREATE TABLE `m101_mcc_material` (
   `Org_Id` varchar(10) NOT NULL,
   `MCC_Id` varchar(45) NOT NULL,
@@ -2541,13 +2716,12 @@ CREATE TABLE `m102_mcc_supplier_item` (
   PRIMARY KEY (`Org_Id`,`MCC_Id`,`Supplier_Id`,`Material_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `missing` (
-  `Dispatch_Id` text,
-  `Customer_No` text,
-  `Customer Name` text,
-  `Product Name` text,
-  `Crate_Code` text,
-  `Crate_Qty` text
+CREATE TABLE `missing_opening_balance` (
+  `Customer_Code` text,
+  `Customer_Name` text,
+  `Qty` text,
+  `Dealer_Id` varchar(45) DEFAULT NULL,
+  `Is_found` varchar(45) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `ml02_state` (
@@ -2682,9 +2856,9 @@ CREATE TABLE `mu03_user` (
   `Created_On` datetime DEFAULT NULL,
   `LastEdited_On` datetime DEFAULT NULL,
   `CreatedBy_Id` varchar(20) DEFAULT NULL,
-  `CreatedBy_Name` longtext,
+  `CreatedBy_Name` varchar(45) DEFAULT NULL,
   `LastEditedBy_Id` varchar(20) DEFAULT NULL,
-  `LastEditedBy_Name` longtext,
+  `LastEditedBy_Name` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`Org_Id`,`User_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -2749,13 +2923,7 @@ CREATE TABLE `mu04_farmer` (
   `WithholdingTaxType_Id` varchar(45) DEFAULT NULL,
   `Is_Offline` int DEFAULT '0',
   PRIMARY KEY (`Org_Id`,`Farmer_Id`),
-  KEY `MCC_Id` (`MCC_Id`),
-  KEY `State_Id` (`State_Id`),
-  KEY `District_Id` (`District_Id`),
-  KEY `Taluka_Id` (`Taluka_Id`),
-  KEY `Village_Id` (`Village_Id`),
-  KEY `Bank_Id` (`Bank_Id`),
-  KEY `Branch_Id` (`Branch_Id`)
+  KEY `MCC_Id` (`MCC_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `mu05_agent` (
@@ -2915,8 +3083,8 @@ CREATE TABLE `mu08_dealer` (
   `Village_Name` varchar(45) DEFAULT NULL,
   `Pincode` varchar(45) DEFAULT NULL,
   `Pan_No` varchar(45) DEFAULT NULL,
-  `Bank_Name` varchar(255) DEFAULT NULL,
-  `Branch_Name` varchar(255) DEFAULT NULL,
+  `Bank_Name` varchar(45) DEFAULT NULL,
+  `Branch_Name` varchar(45) DEFAULT NULL,
   `Account_No` varchar(45) DEFAULT NULL,
   `IFSC_Code` varchar(45) DEFAULT NULL,
   `Account_Name` varchar(45) DEFAULT NULL,
@@ -2949,7 +3117,7 @@ CREATE TABLE `mu08_dealer` (
   `LastEditedBy_Name` varchar(45) DEFAULT NULL,
   `Payment_Url` longtext,
   `Is_Payment` int DEFAULT '0',
-  `CrateLimit` varchar(255) DEFAULT NULL,
+  `CrateLimit` varchar(100) DEFAULT NULL,
   PRIMARY KEY (`Org_Id`,`Dealer_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
@@ -3017,67 +3185,68 @@ CREATE TABLE `mu09_retailer` (
   PRIMARY KEY (`Org_Id`,`Retailer_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `mu09_retailer_data` (
-  `Org_Id` text,
-  `Retailer_Id` text,
-  `Retailer_Name` text,
-  `SalesArea_Id` text,
-  `Route_Id` text,
-  `Dealer_Id` text,
-  `Mobile_No` text,
-  `Contact_Person` text,
-  `Is_MobileNo_Verified` text,
-  `Email_Id` text,
-  `Address_Line_1_Text` text,
-  `Address_Line_2_Text` text,
-  `Address_Line_3_Text` text,
-  `State_Id` text,
-  `District_Id` text,
-  `Taluka_Id` text,
-  `Village_Id` text,
-  `Pincode` text,
-  `Pan_No` text,
-  `ShopLatitude` text,
-  `ShopLongitude` text,
-  `Shop_License_No` text,
-  `Pan_Card_Photo` text,
-  `Shop_License_Photo` text,
-  `Cheque_Leaf_Photo` text,
-  `Shop_Name_Photo` text,
-  `Bank_Id` text,
-  `Branch_Id` text,
-  `Account_No` text,
-  `IFSC_Code` text,
-  `Account_Name` text,
-  `FSSAI_License_No` text,
-  `FSSAI_LicenseValidity_On` text,
-  `UdyamAadhar_Card_Photo` text,
-  `FSSAI_License_Photo` text,
-  `GST_Certificate_Photo` text,
-  `Is_Agreement_Done` text,
-  `AgreementValidiy_StartDate` text,
-  `AgreementValidity_EndDate` text,
-  `SecurityDepositAmount` text,
-  `Is_Approved` text,
-  `Is_Active` text,
-  `Is_Deleted` text,
-  `Is_PasswordReset` text,
-  `Created_On` text,
-  `CreatedBy_Id` text,
-  `CreatedBy_Name` text,
-  `LastEdited_On` text,
-  `LastEditedBy_Id` text,
-  `LastEditedBy_Name` text,
-  `Approval_Remarks` text,
-  `Approved_On` text,
-  `Approved_Id` text,
-  `Approved_Name` text,
-  `MSME` text,
-  `Aadhar_No` text,
-  `ASME` text,
-  `GST_No` text,
-  `Landline_Number` text,
-  `SalesUser_Id` text
+CREATE TABLE `mu09_retailer_backup` (
+  `Org_Id` varchar(10) NOT NULL,
+  `Retailer_Id` varchar(45) NOT NULL,
+  `Retailer_Name` varchar(100) DEFAULT NULL,
+  `SalesArea_Id` varchar(45) DEFAULT NULL,
+  `Route_Id` varchar(45) DEFAULT NULL,
+  `Dealer_Id` varchar(20) DEFAULT NULL,
+  `Mobile_No` varchar(45) DEFAULT NULL,
+  `Contact_Person` varchar(45) DEFAULT NULL,
+  `Is_MobileNo_Verified` int DEFAULT NULL,
+  `Email_Id` varchar(45) DEFAULT NULL,
+  `Address_Line_1_Text` longtext,
+  `Address_Line_2_Text` longtext,
+  `Address_Line_3_Text` longtext,
+  `State_Id` varchar(45) DEFAULT NULL,
+  `District_Id` varchar(45) DEFAULT NULL,
+  `Taluka_Id` varchar(45) DEFAULT NULL,
+  `Village_Id` varchar(45) DEFAULT NULL,
+  `Pincode` varchar(45) DEFAULT NULL,
+  `Pan_No` varchar(45) DEFAULT NULL,
+  `ShopLatitude` varchar(45) DEFAULT NULL,
+  `ShopLongitude` varchar(45) DEFAULT NULL,
+  `Shop_License_No` varchar(45) DEFAULT NULL,
+  `Pan_Card_Photo` varchar(255) DEFAULT NULL,
+  `Shop_License_Photo` varchar(255) DEFAULT NULL,
+  `Cheque_Leaf_Photo` varchar(255) DEFAULT NULL,
+  `Shop_Name_Photo` varchar(255) DEFAULT NULL,
+  `Bank_Id` varchar(20) DEFAULT NULL,
+  `Branch_Id` varchar(20) DEFAULT NULL,
+  `Account_No` varchar(45) DEFAULT NULL,
+  `IFSC_Code` varchar(45) DEFAULT NULL,
+  `Account_Name` varchar(45) DEFAULT NULL,
+  `FSSAI_License_No` varchar(45) DEFAULT NULL,
+  `FSSAI_LicenseValidity_On` datetime DEFAULT NULL,
+  `UdyamAadhar_Card_Photo` varchar(255) DEFAULT NULL,
+  `FSSAI_License_Photo` varchar(255) DEFAULT NULL,
+  `GST_Certificate_Photo` varchar(255) DEFAULT NULL,
+  `Is_Agreement_Done` int DEFAULT NULL,
+  `AgreementValidiy_StartDate` date DEFAULT NULL,
+  `AgreementValidity_EndDate` date DEFAULT NULL,
+  `SecurityDepositAmount` decimal(10,2) DEFAULT NULL,
+  `Is_Approved` int DEFAULT '0',
+  `Is_Active` int DEFAULT '1',
+  `Is_Deleted` int DEFAULT '0',
+  `Is_PasswordReset` int DEFAULT '0',
+  `Created_On` datetime DEFAULT NULL,
+  `CreatedBy_Id` varchar(20) DEFAULT NULL,
+  `CreatedBy_Name` varchar(45) DEFAULT NULL,
+  `LastEdited_On` datetime DEFAULT NULL,
+  `LastEditedBy_Id` varchar(20) DEFAULT NULL,
+  `LastEditedBy_Name` varchar(45) DEFAULT NULL,
+  `Approval_Remarks` longtext,
+  `Approved_On` datetime DEFAULT NULL,
+  `Approved_Id` varchar(20) DEFAULT NULL COMMENT 'If account is created by Farmer then Farmer Id will come here else Id of User who has created account will come here',
+  `Approved_Name` varchar(45) DEFAULT NULL,
+  `MSME` varchar(45) DEFAULT NULL,
+  `Aadhar_No` varchar(45) DEFAULT NULL,
+  `ASME` varchar(45) DEFAULT NULL,
+  `GST_No` varchar(45) DEFAULT NULL,
+  `Landline_Number` varchar(255) DEFAULT NULL,
+  `SalesUser_Id` varchar(45) DEFAULT NULL,
+  PRIMARY KEY (`Org_Id`,`Retailer_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `mu10_user_otp` (
@@ -3210,23 +3379,6 @@ CREATE TABLE `mxxx_faciclties` (
   PRIMARY KEY (`Facility_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `new_data` (
-  `Org_Id` text,
-  `Material Document Year` text,
-  `q` text,
-  `q2` text,
-  `Dispatch_Id` text,
-  `Number of Material Document` text,
-  `Material Document Item` text,
-  `Material_Code` text,
-  `Quantity` text,
-  `Delivery` text,
-  `Movement Type` text,
-  `Dealer_Code` text,
-  `Dispatch_Date` text,
-  `Reversed Material Document` text
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
 CREATE TABLE `new_table` (
   `Org_Id` varchar(20) NOT NULL,
   `IncentiveHead_Id` varchar(45) NOT NULL,
@@ -3245,30 +3397,29 @@ CREATE TABLE `new_table` (
   PRIMARY KEY (`Org_Id`,`IncentiveHead_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `newexceldata` (
-  `Customer_Code` text,
-  `Customer_Name` text,
-  `Material_Code` text,
-  `Material_Description` text,
-  `Opening_Stock` text,
-  `Receipt` text,
-  `Dispatch` text,
-  `Closing_Stock` text
+CREATE TABLE `productuom` (
+  `Product` text,
+  `Product Description` text,
+  `Product Type` text,
+  `Product Group` text,
+  `Sales Unit` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `pune_office_working` (
-  `Org_Id` text,
-  `Retailer_Id` text,
-  `Salesman_Name` text,
-  `SalesUser_Id` text,
+CREATE TABLE `report_data` (
+  `Id` int NOT NULL AUTO_INCREMENT,
+  `Name` varchar(255) NOT NULL,
+  `Amount` decimal(10,2) NOT NULL,
+  `Date` datetime NOT NULL,
+  PRIMARY KEY (`Id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `routefile` (
+  `Salesman Name` text,
   `ASM Name` text,
   `Retailer_Name` text,
   `SalesGroup_Name` text,
-  `SalesArea_Id` text,
   `SalesUser_Emp_Id` text,
-  `Dealer_name` text,
   `Dealer_BPCode` text,
-  `Dealer_Id` text,
   `Mobile_No` text,
   `Contact_Person` text,
   `Email_Id` text,
@@ -3296,75 +3447,12 @@ CREATE TABLE `pune_office_working` (
   `AgreementValidiy_StartDate` text,
   `AgreementValidity_EndDate` text,
   `SecurityDepositAmount` text,
-  `Name` text,
+  `RouteName` text,
   `Week Day For Order` text,
-  `State_Id` varchar(45) DEFAULT NULL,
-  `District_Id` varchar(45) DEFAULT NULL,
-  `Taluka_Id` varchar(45) DEFAULT NULL,
-  `Village_Id` varchar(45) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `retailer_data` (
-  `Org_Id` text,
-  `Retailer_Id` text,
-  `Retailer_Name` text,
-  `SalesArea_Name` text,
-  `Route_Id` text,
-  `Dealer_Code` text,
-  `Mobile_No` text,
-  `Contact_Person` text,
-  `Is_MobileNo_Verified` text,
-  `Email_Id` text,
-  `Address_Line_1_Text` text,
-  `Address_Line_2_Text` text,
-  `Address_Line_3_Text` text,
-  `State_Name` text,
-  `District_Name` text,
-  `Taluka_Name` text,
-  `Village_Name` text,
-  `Pincode` text,
-  `Pan_No` text,
-  `ShopLatitude` text,
-  `ShopLongitude` text,
-  `Shop_License_No` text,
-  `Pan_Card_Photo` text,
-  `Shop_License_Photo` text,
-  `Cheque_Leaf_Photo` text,
-  `Shop_Name_Photo` text,
-  `Bank_Id` text,
-  `Branch_Id` text,
-  `Account_No` text,
-  `IFSC_Code` text,
-  `Account_Name` text,
-  `FSSAI_License_No` text,
-  `FSSAI_LicenseValidity_On` text,
-  `UdyamAadhar_Card_Photo` text,
-  `FSSAI_License_Photo` text,
-  `GST_Certificate_Photo` text,
-  `Is_Agreement_Done` text,
-  `AgreementValidiy_StartDate` text,
-  `AgreementValidity_EndDate` text,
-  `SecurityDepositAmount` text,
-  `Is_Approved` text,
-  `Is_Active` text,
-  `Is_Deleted` text,
-  `Is_PasswordReset` text,
-  `Created_On` text,
-  `CreatedBy_Id` text,
-  `CreatedBy_Name` text,
-  `LastEdited_On` text,
-  `LastEditedBy_Id` text,
-  `LastEditedBy_Name` text,
-  `Approval_Remarks` text,
-  `Approved_On` text,
-  `Approved_Id` text,
-  `Approved_Name` text,
-  `MSME` text,
-  `Aadhar_No` text,
-  `ASME` text,
-  `GST_No` text,
-  `Landline_Number` text,
-  `SalesUser_Id` text
+  `RouteName_ID` varchar(45) DEFAULT NULL,
+  `RouteDay_Id` varchar(45) DEFAULT NULL,
+  `SalesUser_Id` varchar(45) DEFAULT NULL,
+  `Retailer_Id` varchar(45) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `s001_number_range` (
@@ -3378,17 +3466,10 @@ CREATE TABLE `s001_number_range` (
   PRIMARY KEY (`Year_Id`,`Table_Name`,`Number_Prefix`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `stg_dealer_stock_excel` (
-  `Org_Id` varchar(45) DEFAULT NULL,
-  `Dealer_Code` varchar(20) DEFAULT NULL,
-  `Dealer_Name` varchar(200) DEFAULT NULL,
-  `Material_Code` varchar(45) DEFAULT NULL,
-  `Material_Name` varchar(450) DEFAULT NULL,
-  `Opening_Quantity` int DEFAULT NULL,
-  `Receipt_Quantity` int DEFAULT NULL,
-  `Dispatch_Quantity` int DEFAULT NULL,
-  `Closing_Quantity` int DEFAULT NULL,
-  `Stock_Date` date DEFAULT NULL
+CREATE TABLE `srt_customer_code_and_name_in_qas_vs_prd` (
+  `BUSINESSPARTNERNAME_SAP_QAS_Server` text,
+  `Business_Partner_Number_SAP_QAS` text,
+  `BUSINESSPARTNERNAME_SAP_PRD_Server` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t001_dieselrate` (
@@ -3507,8 +3588,7 @@ CREATE TABLE `t004_mcccollectionshift` (
   `LastEditedBy_Name` varchar(45) DEFAULT NULL,
   `Is_FromApp` int DEFAULT '0',
   PRIMARY KEY (`Org_Id`,`MCCCollectionShift_Id`),
-  KEY `MCC_Id` (`MCC_Id`),
-  KEY `t004_mcccollectionshift` (`MCC_Id`,`Org_Id`,`Collection_Date`)
+  KEY `MCC_Id` (`MCC_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t005_milkcollectionfarmer` (
@@ -3550,9 +3630,7 @@ CREATE TABLE `t005_milkcollectionfarmer` (
   `Is_FromApp` int DEFAULT '0',
   `Is_Missing` int DEFAULT '0',
   PRIMARY KEY (`Org_Id`,`FarmerCollection_Id`),
-  KEY `MCC_Id` (`MCC_Id`),
-  KEY `Farmer_Id` (`Farmer_Id`),
-  KEY `t005_milkcollectionfarmer` (`MCCCollectionShift_Id`,`MilkType_Id`,`MilkStatus_Id`,`Is_Active`)
+  KEY `MCC_Id` (`MCC_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t006_milkcollectionagent` (
@@ -3753,8 +3831,7 @@ CREATE TABLE `t009_milkcollectiondairy_header` (
   `CreatedBy_Name` varchar(45) DEFAULT NULL,
   `LastEditedBy_Id` varchar(20) DEFAULT NULL,
   `LastEditedBy_Name` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`MilkCollectionDairy_Id`),
-  KEY `idx_t009_confirm` (`Org_Id`,`Is_Deleted`,`Confirm_On`)
+  PRIMARY KEY (`Org_Id`,`MilkCollectionDairy_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t009_milkcollectiondairy_mcc` (
@@ -3940,8 +4017,7 @@ CREATE TABLE `t009_milkcollectiondairy_quantity` (
   `SNFValue` decimal(20,2) DEFAULT NULL,
   `FEQ` decimal(20,2) DEFAULT NULL,
   `Reasons` longtext,
-  PRIMARY KEY (`Org_Id`,`Entry_Id`,`MilkCollectionDairy_Id`),
-  KEY `idx_t009_qty_join` (`Org_Id`,`TripDocument_Id`,`MilkCollectionDairy_Id`,`MilkStatus_Id`)
+  PRIMARY KEY (`Org_Id`,`Entry_Id`,`MilkCollectionDairy_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t010_collectionrequest` (
@@ -4134,7 +4210,7 @@ CREATE TABLE `t019_issuestocks_item` (
   `Order_Id` varchar(20) NOT NULL,
   `IssueStockToProfile_Id` varchar(45) NOT NULL,
   `Material_Id` varchar(20) NOT NULL,
-  `MCC_Id` varchar(45) NOT NULL,
+  `MCC_Id` varchar(45) DEFAULT NULL,
   `IssueStockToProfile_Type` varchar(45) DEFAULT NULL,
   `MCC_CollectionShift_Id` varchar(45) DEFAULT NULL,
   `Quantity` int DEFAULT NULL,
@@ -4143,7 +4219,7 @@ CREATE TABLE `t019_issuestocks_item` (
   `Is_Given` int DEFAULT '0',
   `Given_Date` datetime DEFAULT NULL,
   `TripDocument_Id` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`IssueStocks_Id`,`Order_Id`,`IssueStockToProfile_Id`,`Material_Id`,`MCC_Id`)
+  PRIMARY KEY (`Org_Id`,`IssueStocks_Id`,`Order_Id`,`IssueStockToProfile_Id`,`Material_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t021_tripdocument_header` (
@@ -4521,9 +4597,7 @@ CREATE TABLE `t033_deductions_header` (
   `CreatedBy_Name` varchar(45) DEFAULT NULL,
   `LastEditedBy_Id` varchar(45) DEFAULT NULL,
   `LastEditedBy_Name` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`Deductions_Id`),
-  KEY `MCC_Id` (`MCC_Id`),
-  KEY `Request_User_Id` (`Request_User_Id`)
+  PRIMARY KEY (`Org_Id`,`Deductions_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t033_deductions_header_offline` (
@@ -4757,10 +4831,7 @@ CREATE TABLE `t038_receivedcrate_header` (
   `ApprovedBy_Id` varchar(20) DEFAULT NULL,
   `ApprovedBy_Name` varchar(150) DEFAULT NULL,
   `Date` datetime DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`ReceivedCrate_Id`),
-  KEY `Dealer_Id` (`Dealer_Id`),
-  KEY `SalesUser_Id` (`SalesUser_Id`),
-  KEY `idx_rc_header_org_date` (`Org_Id`,`Created_On`)
+  PRIMARY KEY (`Org_Id`,`ReceivedCrate_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t038_receivedcrate_item` (
@@ -4778,43 +4849,13 @@ CREATE TABLE `t038_receivedcrate_item` (
   `Year` varchar(45) DEFAULT NULL,
   `Dealer_Code` varchar(45) DEFAULT NULL,
   `Date` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`ReceivedCrate_Id`,`Material_Id`),
-  KEY `idx_rc_item_rcid` (`Org_Id`,`ReceivedCrate_Id`,`Material_Id`)
+  PRIMARY KEY (`Org_Id`,`ReceivedCrate_Id`,`Material_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t039_dispatch_crate` (
   `Org_Id` varchar(20) NOT NULL,
   `Dispatch_Id` varchar(45) NOT NULL,
   `Dealer_Code` varchar(45) DEFAULT NULL,
-  `Dealer_Name` text,
-  `Dispatch_Date` varchar(45) DEFAULT NULL,
-  `Quantity` varchar(20) DEFAULT NULL,
-  `Material_Code` varchar(45) DEFAULT NULL,
-  `Invoice_Number` varchar(45) DEFAULT NULL,
-  `Created_On` varchar(45) DEFAULT NULL,
-  `Delivery_Item` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`Dispatch_Id`),
-  KEY `Dealer_Code` (`Dealer_Code`),
-  KEY `Material_Code` (`Material_Code`),
-  KEY `idx_duplicate_check` (`Invoice_Number`,`Dealer_Code`,`Material_Code`,`Dispatch_Date`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `t039_dispatch_crate_backup` (
-  `Org_Id` varchar(20) NOT NULL,
-  `Dispatch_Id` varchar(45) NOT NULL,
-  `Dealer_Code` varchar(45) DEFAULT NULL,
-  `Dealer_Name` varchar(200) DEFAULT NULL,
-  `Dispatch_Date` varchar(45) DEFAULT NULL,
-  `Quantity` varchar(20) DEFAULT NULL,
-  `Material_Code` varchar(45) DEFAULT NULL,
-  `Invoice_Number` varchar(45) DEFAULT NULL,
-  `Created_On` varchar(45) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-
-CREATE TABLE `t039_dispatch_crate_backup_avi_26_02_2026` (
-  `Org_Id` varchar(20) NOT NULL,
-  `Dispatch_Id` varchar(45) NOT NULL,
-  `Dealer_Code` varchar(45) DEFAULT NULL,
   `Dealer_Name` varchar(200) DEFAULT NULL,
   `Dispatch_Date` varchar(45) DEFAULT NULL,
   `Quantity` varchar(20) DEFAULT NULL,
@@ -4822,10 +4863,7 @@ CREATE TABLE `t039_dispatch_crate_backup_avi_26_02_2026` (
   `Invoice_Number` varchar(45) DEFAULT NULL,
   `Created_On` varchar(45) DEFAULT NULL,
   `Delivery_Item` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`Dispatch_Id`),
-  KEY `Dealer_Code` (`Dealer_Code`),
-  KEY `Material_Code` (`Material_Code`),
-  KEY `idx_duplicate_check` (`Invoice_Number`,`Dealer_Code`,`Material_Code`,`Dispatch_Date`)
+  PRIMARY KEY (`Org_Id`,`Dispatch_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t039_dispatch_crate_batch` (
@@ -4848,14 +4886,12 @@ CREATE TABLE `t039_dispatch_crate_time` (
   `Dealer_Code` varchar(45) DEFAULT NULL,
   `Dealer_Name` varchar(200) DEFAULT NULL,
   `Dispatch_Date` varchar(45) DEFAULT NULL,
+  `Dispatch_Time` varchar(45) DEFAULT NULL,
   `Quantity` varchar(20) DEFAULT NULL,
   `Material_Code` varchar(45) DEFAULT NULL,
   `Invoice_Number` varchar(45) DEFAULT NULL,
   `Created_On` varchar(45) DEFAULT NULL,
-  PRIMARY KEY (`Org_Id`,`Dispatch_Id`),
-  KEY `Dealer_Code` (`Dealer_Code`),
-  KEY `Material_Code` (`Material_Code`),
-  KEY `idx_duplicate_check` (`Invoice_Number`,`Dealer_Code`,`Material_Code`,`Dispatch_Date`)
+  PRIMARY KEY (`Org_Id`,`Dispatch_Id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `t040_salesinquiry_header` (
@@ -5276,7 +5312,770 @@ CREATE TABLE `temp` (
   `time` datetime DEFAULT NULL,
   `text` longtext,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=91051 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12442 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_bank` (
+  `country` text,
+  `IFSC` text,
+  `BankName` text,
+  `Region` text,
+  `Address` text,
+  `City` text,
+  `Branch` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_crate2` (
+  `Material` text,
+  `Plnt` text,
+  `Location` text,
+  `MvT` text,
+  `S` text,
+  `Mat. Doc.` text,
+  `Item` text,
+  `Pstng Date` text,
+  `Quantity` text,
+  `EUn` text,
+  `Customer` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_cratedispatch` (
+  `Material` text,
+  `Plant` text,
+  `Storage Location` text,
+  `Movement Type` text,
+  `Special Stock` text,
+  `Material Document` text,
+  `Material Doc.Item` text,
+  `Posting Date` text,
+  `Qty in unit of entry` text,
+  `Unit of Entry` text,
+  `Entry Date` text,
+  `Customer` text,
+  `Sales Order` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_crateerror` (
+  `Date` text,
+  `Customer Code` text,
+  `Customer Name` text,
+  `Material Code` text,
+  `Material Description (Optional)` text,
+  `Good` text,
+  `Broken` text,
+  `Third Party` text,
+  `Material Documents` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_cratein` (
+  `Date` text,
+  `Cust. Code` text,
+  `Cust Name` text,
+  `860024 
+Good` text,
+  `860024 
+Broken` text,
+  `860024 
+Third Paty` text,
+  `860024 
+Total` text,
+  `860025 
+Good` text,
+  `860025 
+Broken` text,
+  `860025 
+Third Paty` text,
+  `860025 
+Total` text,
+  `860021 
+Good` text,
+  `860021 
+Broken` text,
+  `860021 
+Third Paty` text,
+  `860021 
+Total` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_crateinrecord` (
+  `date` varchar(100) DEFAULT NULL,
+  `material` varchar(45) DEFAULT NULL,
+  `dealercode` varchar(45) DEFAULT NULL,
+  `g` varchar(45) DEFAULT NULL,
+  `b` varchar(45) DEFAULT NULL,
+  `t` varchar(45) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_crateinward` (
+  `Material` text,
+  `Plnt` text,
+  `Location` text,
+  `MvT` text,
+  `S` text,
+  `Mat. Doc.` text,
+  `Item` text,
+  `Pstng Date` text,
+  `Quantity` text,
+  `EUn` text,
+  `Customer` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_crateout2may` (
+  `material` text,
+  `document_no` text,
+  `material_doc` text,
+  `p_date` text,
+  `qty` text,
+  `unit` text,
+  `customer` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_crateoutnew` (
+  `Material` text,
+  `MD` text,
+  `Plant` text,
+  `Storage` text,
+  `Movement` text,
+  `Delivery` text,
+  `Material_[0]` text,
+  `Material_[1]` text,
+  `Posting` text,
+  `Qty` text,
+  `Unit` text,
+  `Customer` text,
+  `Amt` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_dailycollection` (
+  `Date` text,
+  `Type` text,
+  `M/E` text,
+  `Code` text,
+  `Name` text,
+  `Ltr` text,
+  `Fat` text,
+  `Snf` text,
+  `Farmer_Id` varchar(45) DEFAULT NULL,
+  `MCC_Id` varchar(45) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_deaersalesmanmapping` (
+  `Customer Code` text,
+  `Customer Name` text,
+  `Sales Org` text,
+  `Distribution Channel` text,
+  `Description` text,
+  `Division` text,
+  `Description_[0]` text,
+  `SalesMan` text,
+  `SalesMan Name` text,
+  `ASM` text,
+  `ASM Name` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_dealer_stock` (
+  `Org_Id` varchar(20) DEFAULT NULL,
+  `Dealer_Id` varchar(45) DEFAULT NULL,
+  `Material_Id` varchar(45) DEFAULT NULL,
+  `Opening_Quantity` varchar(45) DEFAULT NULL,
+  `Credit` varchar(45) DEFAULT NULL,
+  `Debit` varchar(45) DEFAULT NULL,
+  `Closing_Quantity` varchar(45) DEFAULT NULL,
+  `Date` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_dealerdist` (
+  `Company Code` text,
+  `Customer` text,
+  `Name of Customer` text,
+  `Distribution Channel` text,
+  `Division` text,
+  `Sales Organization` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_dealersalesgroup` (
+  `Customer Number` text,
+  `Name of Customer` text,
+  `Customer Account Group` text,
+  `Sales Group` text,
+  `Sales Group Name` text,
+  `MyUnknownColumn` text,
+  `Account Holder Name` text,
+  `Authorization Group` text,
+  `Bank Account Number` text,
+  `Bank Control Key` text,
+  `Bank Country/Region Key` text,
+  `Bank Details ID` text,
+  `Bank Key` text,
+  `BP Identification Category` text,
+  `BP: Bank Account Alias GUID` text,
+  `BP: Sensitivity Indicator` text,
+  `Building (Number or Code)` text,
+  `Business Partner Number` text,
+  `Business Partner Tax Number` text,
+  `Business Partner Tax Number_[0]` text,
+  `City` text,
+  `City_[0]` text,
+  `City_[1]` text,
+  `City Postal Code` text,
+  `Collect.author.` text,
+  `Country/Region` text,
+  `Country/Region_[0]` text,
+  `Country/Region Key` text,
+  `Country/Region Key_[0]` text,
+  `Customer Number_[0]` text,
+  `Date of Change` text,
+  `Date of Entry for ID Number` text,
+  `Different City` text,
+  `District` text,
+  `District_[0]` text,
+  `Division` text,
+  `Email Address` text,
+  `Extern.bank ID` text,
+  `First telephone number` text,
+  `Floor in building` text,
+  `House Number` text,
+  `IBAN` text,
+  `Identification Number` text,
+  `Identification Type` text,
+  `Institution` text,
+  `Language Key` text,
+  `Name` text,
+  `Name_[0]` text,
+  `Name 1` text,
+  `Name 2` text,
+  `Name 2_[0]` text,
+  `Name 3` text,
+  `Name 4` text,
+  `Name of Bank Account` text,
+  `Name of Financial Institution` text,
+  `PO Box city` text,
+  `Postal Code` text,
+  `RefDistCh-Cust/Mat.` text,
+  `Reference` text,
+  `Region` text,
+  `Region_[0]` text,
+  `Region_[1]` text,
+  `Room or Apartment Number` text,
+  `Sales Organization` text,
+  `Search Term 1` text,
+  `Second telephone number` text,
+  `Short Key for a House Bank` text,
+  `Street` text,
+  `Street_[0]` text,
+  `Street 2` text,
+  `Street 3` text,
+  `Street 4` text,
+  `Street 5` text,
+  `Street and House Number` text,
+  `Street Code` text,
+  `SWIFT/BIC` text,
+  `Target Details` text,
+  `Tax Number 1` text,
+  `Tax Number 2` text,
+  `Tax Number 3` text,
+  `Tax Number 4` text,
+  `Tax Number 5` text,
+  `Tax Number 6` text,
+  `Tax Number Category` text,
+  `Tax Number Category_[0]` text,
+  `Telephone` text,
+  `Telephone No.` text,
+  `Telephone no.: Extension` text,
+  `TRUE` text,
+  `TRUE_[0]` text,
+  `Valid From` text,
+  `Valid To` text,
+  `Validity End for ID Number` text,
+  `Validity Start for ID Number` text,
+  `Validity Start of IBAN` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_dealersalesgroup1` (
+  `Customer Number` text,
+  `Name of Customer` text,
+  `Customer Account Group` text,
+  `Sales Group` text,
+  `Sales Group Name` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_dealersalesteam` (
+  `Customer Code` text,
+  `Customer Name` text,
+  `Sales Org` text,
+  `Distribution Channel` text,
+  `Description` text,
+  `Division` text,
+  `Description_[0]` text,
+  `SalesMan` text,
+  `SalesMan Name` text,
+  `ASM` text,
+  `ASM Name` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_downloaddealer` (
+  `Id` int NOT NULL AUTO_INCREMENT,
+  `XmlData` longtext,
+  PRIMARY KEY (`Id`)
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_farmer` (
+  `Org_Id` text,
+  `Login_Password` text,
+  `Farmer_Name` text,
+  `Farmer_Code` text,
+  `MCC_Farmer_Code` text,
+  `Mobile_No` text,
+  `AlternateMobile_No` text,
+  `Email_Id` text,
+  `Birth_Date` text,
+  `Address_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Cow_Count` text,
+  `Buffalo_Count` text,
+  `Calf_Count` text,
+  `Milk_Capacity` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `IFSC_Code` text,
+  `Account_No` text,
+  `Account_Name` text,
+  `Nominee_Name` text,
+  `Nominee_Relation` text,
+  `Nominee_Mobile_No` text,
+  `Nominee_Aadhar_No` text,
+  `MCC_Name` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_farmer1` (
+  `Org_Id` text,
+  `Login_Password` text,
+  `Farmer_Name` text,
+  `Farmer_Code` text,
+  `MCC_Farmer_Code` text,
+  `Mobile_No` text,
+  `AlternateMobile_No` text,
+  `Email_Id` text,
+  `Birth_Date` text,
+  `Address_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Cow_Count` text,
+  `Buffalo_Count` text,
+  `Calf_Count` text,
+  `Milk_Capacity` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `IFSC_Code` text,
+  `Account_No` text,
+  `Account_Name` text,
+  `Nominee_Name` text,
+  `Nominee_Relation` text,
+  `Nominee_Mobile_No` text,
+  `Nominee_Aadhar_No` text,
+  `MCC_Name` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_farmer3` (
+  `Org_Id` text,
+  `Login_Password` text,
+  `Farmer_Name` text,
+  `Farmer_Code` text,
+  `MCC_Farmer_Code` text,
+  `Mobile_No` text,
+  `AlternateMobile_No` text,
+  `Email_Id` text,
+  `Birth_Date` text,
+  `Address_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Cow_Count` text,
+  `Buffalo_Count` text,
+  `Calf_Count` text,
+  `Milk_Capacity` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `IFSC_Code` text,
+  `Account_No` text,
+  `Account_Name` text,
+  `Nominee_Name` text,
+  `Nominee_Relation` text,
+  `Nominee_Mobile_No` text,
+  `Nominee_Aadhar_No` text,
+  `MCC_Code` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_farmer4` (
+  `Org_Id` text,
+  `Login_Password` text,
+  `Farmer_Name` text,
+  `Farmer_Code` text,
+  `MCC_Farmer_Code` text,
+  `Mobile_No` text,
+  `AlternateMobile_No` text,
+  `Email_Id` text,
+  `Birth_Date` text,
+  `Address_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Cow_Count` text,
+  `Buffalo_Count` text,
+  `Calf_Count` text,
+  `Milk_Capacity` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `IFSC_Code` text,
+  `Account_No` text,
+  `Account_Name` text,
+  `Nominee_Name` text,
+  `Nominee_Relation` text,
+  `Nominee_Mobile_No` text,
+  `Nominee_Aadhar_No` text,
+  `MCC_Code` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_mcc` (
+  `Org_Id` text,
+  `MCC_Name` text,
+  `MCC_Code` text,
+  `MCCCategory_Name` text,
+  `MCCType_Name` text,
+  `MCCWorkType_Name` text,
+  `Agent_Name` text,
+  `Mobile_No` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Address_Text` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_No` text,
+  `FSSAILicense_No` text,
+  `FSSAILicenseValidity_On` text,
+  `Account_Name` text,
+  `MusterType` text,
+  `PaymentCycle` text,
+  `PaymentType` text,
+  `MilkType_Buffalo` text,
+  `MilkType_Cow` text,
+  `CollectionShift_Morning` text,
+  `CollectionShift_Evening` text,
+  `Latitude` text,
+  `Longitude` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_mcc1` (
+  `Org_Id` text,
+  `MCC_Name` text,
+  `MCC_Code` text,
+  `MCCCategory_Name` text,
+  `MCCType_Name` text,
+  `MCCWorkType_Name` text,
+  `Agent_Name` text,
+  `Mobile_No` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Address_Text` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_No` text,
+  `FSSAILicense_No` text,
+  `FSSAILicenseValidity_On` text,
+  `Account_Name` text,
+  `MusterType` text,
+  `PaymentCycle` text,
+  `PaymentType` text,
+  `MilkType_Buffalo` text,
+  `MilkType_Cow` text,
+  `CollectionShift_Morning` text,
+  `CollectionShift_Evening` text,
+  `Latitude` text,
+  `Longitude` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_mcc3` (
+  `Org_Id` text,
+  `MCC_Name` text,
+  `MCC_Code` text,
+  `MCCCategory_Name` text,
+  `MCCType_Name` text,
+  `MCCWorkType_Name` text,
+  `Agent_Name` text,
+  `Mobile_No` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Address_Text` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_No` text,
+  `FSSAILicense_No` text,
+  `FSSAILicenseValidity_On` text,
+  `Account_Name` text,
+  `MusterType` text,
+  `PaymentCycle` text,
+  `PaymentType` text,
+  `MilkType_Buffalo` text,
+  `MilkType_Cow` text,
+  `CollectionShift_Morning` text,
+  `CollectionShift_Evening` text,
+  `Latitude` text,
+  `Longitude` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_mccrate` (
+  `#` text,
+  `MCCCode` text,
+  `MCCName` text,
+  `MCCCategory` text,
+  `MCCType` text,
+  `MCCWorkType` text,
+  `AgentName` text,
+  `Status` text,
+  `Anamat` text,
+  `Freight` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_newdealersaleteam` (
+  `Customer Code` text,
+  `Assign BP` bigint DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_products` (
+  `Product` text,
+  `Product Description` text,
+  `Product Type` text,
+  `Product Group` text,
+  `Division` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_retailers` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `Retailer_Name` text,
+  `SalesGroup_Name` text,
+  `SalesUser_Emp_Id` text,
+  `Dealer_BPCode` text,
+  `Mobile_No` text,
+  `Contact_Person` text,
+  `Email_Id` text,
+  `Address_Line_1_Text` text,
+  `Address_Line_2_Text` text,
+  `Address_Line_3_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Pan_No` text,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
+  `Shop_License_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text,
+  `FSSAI_License_No` text,
+  `FSSAI_LicenseValidity_On` text,
+  `GST_No` text,
+  `Is_Agreement_Done` text,
+  `AgreementValidiy_StartDate` text,
+  `AgreementValidity_EndDate` text,
+  `SecurityDepositAmount` text,
+  `RouteName` text,
+  `MyUnknownColumn` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_retailers1` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `Retailer_Name` text,
+  `SalesGroup_Name` text,
+  `SalesUser_Emp_Id` text,
+  `Dealer_BPCode` text,
+  `Mobile_No` text,
+  `Contact_Person` text,
+  `Email_Id` text,
+  `Address_Line_1_Text` text,
+  `Address_Line_2_Text` text,
+  `Address_Line_3_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Pan_No` text,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
+  `Shop_License_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text,
+  `FSSAI_License_No` text,
+  `FSSAI_LicenseValidity_On` text,
+  `GST_No` text,
+  `Is_Agreement_Done` text,
+  `AgreementValidiy_StartDate` text,
+  `AgreementValidity_EndDate` text,
+  `SecurityDepositAmount` text,
+  `RouteName` text,
+  `MyUnknownColumn` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_retailers3` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `Retailer_Name` text,
+  `SalesGroup_Name` text,
+  `SalesUser_Emp_Id` text,
+  `Dealer_BPCode` text,
+  `Mobile_No` text,
+  `Contact_Person` text,
+  `Email_Id` text,
+  `Address_Line_1_Text` text,
+  `Address_Line_2_Text` text,
+  `Address_Line_3_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Pan_No` text,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
+  `Shop_License_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text,
+  `FSSAI_License_No` text,
+  `FSSAI_LicenseValidity_On` text,
+  `GST_No` text,
+  `Is_Agreement_Done` text,
+  `AgreementValidiy_StartDate` text,
+  `AgreementValidity_EndDate` text,
+  `SecurityDepositAmount` text,
+  `RouteName` text,
+  `RouteName_[0]` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_retailers6` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `Retailer_Name` text,
+  `SalesGroup_Name` text,
+  `SalesUser_Emp_Id` text,
+  `Dealer_BPCode` text,
+  `Mobile_No` text,
+  `Contact_Person` text,
+  `Email_Id` text,
+  `Address_Line_1_Text` text,
+  `Address_Line_2_Text` text,
+  `Address_Line_3_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Pan_No` text,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
+  `Shop_License_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text,
+  `FSSAI_License_No` text,
+  `FSSAI_LicenseValidity_On` text,
+  `GST_No` text,
+  `Is_Agreement_Done` text,
+  `AgreementValidiy_StartDate` text,
+  `AgreementValidity_EndDate` text,
+  `SecurityDepositAmount` text,
+  `RouteName` text,
+  `RouteName_[0]` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_salesperson` (
+  `Org_Id` text,
+  `SalesUser_Id` text,
+  `Login_Name` text,
+  `Login_Password` text,
+  `SalesUser_Name` text,
+  `SAP_BP_Partner_Code` text,
+  `SalesUser_Emp_Id` text,
+  `SalesUserRole_Id` text,
+  `ReportingTo_Emp_Id` text,
+  `Mobile_No` text,
+  `Email_Id` text,
+  `Birth_Date` text,
+  `Joining_Date` text,
+  `Address_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Pan_No` text,
+  `Aadhar_No` text,
+  `Profile_Photo` text,
+  `Bank_Name` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_salesroute` (
+  `Org_Id` text,
+  `SalesUser_Emp_Id` text,
+  `Route_Name` text,
+  `Week_Day` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_stock` (
+  `CUSTOMER CODE` text,
+  `MATERIAL CODE` text,
+  `MATERIAL DESCRIPTION` text,
+  `QUANTITY` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `temp_test_1` (
   `Material` text,
@@ -5285,6 +6084,30 @@ CREATE TABLE `temp_test_1` (
   `Supplier` text,
   `Supplier Name` text,
   `Stock` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `temp_transporter` (
+  `Org_Id` text,
+  `Transporter_Name` text,
+  `Transporter_Code` text,
+  `ContactPerson_Name` text,
+  `Mobile_No` text,
+  `Driver_Name` text,
+  `Chemist_Name` text,
+  `State_Name` text,
+  `Distict_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_No` text,
+  `Account_Name` text,
+  `LicenseValidity_On` text,
+  `Company_Pan_No` text,
+  `FSSAI_License_No` text,
+  `MyUnknownColumn` text
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE `tm01_milkcollectionfarmer` (
@@ -5300,7 +6123,6 @@ CREATE TABLE `tm01_milkcollectionfarmer` (
   `Fat` decimal(8,2) DEFAULT NULL,
   `SNF` decimal(8,2) DEFAULT NULL,
   `Protein` varchar(45) DEFAULT NULL,
-  `Run_ApplicableRate` decimal(8,2) DEFAULT NULL,
   `Collection_On` datetime DEFAULT NULL,
   `Created_On` datetime DEFAULT NULL,
   `CreatedBy_Id` varchar(20) DEFAULT NULL,
@@ -5315,8 +6137,126 @@ CREATE TABLE `tm02_mcc_block` (
   PRIMARY KEY (`Org_Id`,`Date`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-CREATE TABLE `your_table_name` (
-  `id` int NOT NULL AUTO_INCREMENT,
-  `data` varchar(255) NOT NULL,
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+CREATE TABLE `tmp_fgproductlist02032024` (
+  `Org_Id` text,
+  `Product_Id` text,
+  `Product_Code` int DEFAULT NULL,
+  `Product_Name` text,
+  `Product_Type` text,
+  `Product_Group` text,
+  `Division_Code` text,
+  `BaseUnit` text,
+  `Is_Active` int DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `tmp_mppi_insert_26022024` (
+  `Org_Id` text,
+  `MilkCollectionMCCCommission_Id` text,
+  `MilkCollectionDairy_Id` text,
+  `MCC_Id` text,
+  `MPPIType_Id` text,
+  `CollectionShift_Id` text,
+  `MilkType_Id` text,
+  `MilkStatus_Id` text,
+  `Weight` double DEFAULT NULL,
+  `Liters` int DEFAULT NULL,
+  `Fat` double DEFAULT NULL,
+  `SNF` double DEFAULT NULL,
+  `BaseRate` double DEFAULT NULL,
+  `Amount` double DEFAULT NULL,
+  `MusterType_Id` text,
+  `MusterCycle_StartDate` text,
+  `MusterCycle_EndDate` text,
+  `Is_Check` int DEFAULT NULL,
+  `MCC_Commision` double DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `tmp_mppi_insert_27022024_2` (
+  `Org_Id` text,
+  `MilkCollectionMCCCommission_Id` text,
+  `MilkCollectionDairy_Id` text,
+  `MCC_Id` text,
+  `MPPIType_Id` text,
+  `CollectionShift_Id` text,
+  `MilkType_Id` text,
+  `MilkStatus_Id` text,
+  `Weight` double DEFAULT NULL,
+  `Liters` int DEFAULT NULL,
+  `Fat` double DEFAULT NULL,
+  `SNF` double DEFAULT NULL,
+  `BaseRate` double DEFAULT NULL,
+  `Amount` double DEFAULT NULL,
+  `MusterType_Id` text,
+  `MusterCycle_StartDate` text,
+  `MusterCycle_EndDate` text,
+  `Is_Check` int DEFAULT NULL,
+  `MCC_Commision` double DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `tmp_mppi_prd_28022024` (
+  `Org_Id` text,
+  `MilkCollectionMCCCommission_Id` text,
+  `MilkCollectionDairy_Id` text,
+  `MCC_Id` text,
+  `MPPIType_Id` text,
+  `CollectionShift_Id` text,
+  `MilkType_Id` text,
+  `MilkStatus_Id` text,
+  `Weight` double DEFAULT NULL,
+  `Liters` int DEFAULT NULL,
+  `Fat` double DEFAULT NULL,
+  `SNF` double DEFAULT NULL,
+  `BaseRate` double DEFAULT NULL,
+  `Amount` double DEFAULT NULL,
+  `MusterType_Id` text,
+  `MusterCycle_StartDate` text,
+  `MusterCycle_EndDate` text,
+  `Is_Check` int DEFAULT NULL,
+  `MCC_Commision` double DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `tmpsplitinput` (
+  `txt` text
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE `user_data_dump` (
+  `Org_Id` text,
+  `Retailer_Id` text,
+  `Retailer_Name` text,
+  `SalesGroup_Name` text,
+  `SalesUser_Emp_Id` text,
+  `Dealer_BPCode` text,
+  `Mobile_No` text,
+  `Contact_Person` text,
+  `Email_Id` text,
+  `Address_Line_1_Text` text,
+  `Address_Line_2_Text` text,
+  `Address_Line_3_Text` text,
+  `State_Name` text,
+  `District_Name` text,
+  `Taluka_Name` text,
+  `Village_Name` text,
+  `Pincode` int DEFAULT NULL,
+  `Pan_No` text,
+  `ShopLatitude` text,
+  `ShopLongitude` text,
+  `Shop_License_No` text,
+  `Bank_Name` text,
+  `Branch_Name` text,
+  `Account_No` text,
+  `IFSC_Code` text,
+  `Account_Name` text,
+  `FSSAI_License_No` text,
+  `FSSAI_LicenseValidity_On` text,
+  `GST_No` text,
+  `Is_Agreement_Done` text,
+  `AgreementValidiy_StartDate` text,
+  `AgreementValidity_EndDate` text,
+  `SecurityDepositAmount` text,
+  `RouteName` text,
+  `State_Id` varchar(20) NOT NULL,
+  `District_Id` varchar(20) NOT NULL,
+  `Taluka_Id` varchar(20) NOT NULL,
+  `Village_Id` varchar(20) NOT NULL,
+  `Pin_Code` varchar(45) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
